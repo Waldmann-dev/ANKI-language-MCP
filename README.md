@@ -2,8 +2,36 @@
 
 A research-informed, language-independent Agent Skill and Model Context Protocol server for creating, auditing and repairing Anki card drafts. Supports **any natural language**, including languages with no special profile. German, English, Turkish, Mandarin, French, Spanish, Japanese and Arabic are worked examples, not a closed list.
 
-## Start here
-- [Universal rules and research](LANGUAGE_LEARNING_RULES.md)
+## Card rules at a glance
+
+These ten rules summarize the authoring standard applied by the Agent Skill when creating or reviewing cards. They work for **any natural language**. The complete [Markdown rulebook](LANGUAGE_LEARNING_RULES.md) explains the details, learning science and exceptions.
+
+| Rule | What the skill applies | How it is checked |
+|---|---|---|
+| **R1 · One target** | One independently assessable fact or language skill per card. | Semantic review |
+| **R2 · Keep it short** | Answer: 2–3 seconds. Entire card: max. 10 seconds. Usually 1–2 lines; max. 4. | Line/length lint + timing review |
+| **R3 · Clear prompts** | One intended answer; no trivia, tricks, yes/no or unnecessary jargon. | Limited prompt lint + review |
+| **R4 · Use the language** | Ask what to say, understand or where to place a form — never just the name of a grammar rule. | Terminology/coverage lint + review |
+| **R5 · Active recall** | Recall before reveal; correct feedback afterward. No answer leakage. | Semantic review |
+| **R6 · Useful context** | One short, natural example using known words; choose realistic situations. | Example/prerequisite lint + review |
+| **R7 · Separate skills** | Train recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately. | Coverage suggestions + review |
+| **R8 · Focused contrasts and audio** | Exactly two items per comparison; one difference. Verified audio, labeled controls; listening before recall, speaking reference afterward. | Pair/audio metadata lint + review |
+| **R9 · Spaced repetition and repair** | Let Anki schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success. | Scheduler + review history |
+| **R10 · Protect the deck** | Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes. | ID/import review |
+
+**Example — grammar in a real situation**
+
+| Avoid | Prefer |
+|---|---|
+| What is the grammatical case of *einen*? | Ich hätte gern ___ Kaffee. (a coffee) → **einen** |
+| Explain every use of a Turkish suffix. | Okul___ gidiyorum. (to school) → **-a** |
+
+The skill uses short examples and feedback without turning them into additional graded tasks. See [example scenes in eight languages](EXAMPLE_SCENES.md).
+
+**Evidence and scope:** Active recall and spaced repetition are research-supported learning principles. The time limits, one-target policy and no-terminology rule are project design choices. The MCP validator detects selected formal issues; the AI or a reviewer must still check meaning, accuracy, naturalness, timing and audio. No formal check alone approves a card for import.
+
+## Further reading and skill files
+- [Full Markdown rules and research](LANGUAGE_LEARNING_RULES.md) — complete authoring standard and bibliography
 - [Eight example scenes and good/bad card patterns](EXAMPLE_SCENES.md)
 - [Blogs, videos and public shared-deck benchmark](research/PRACTICE_REVIEW.md)
 - [Agent Skill](.agents/skills/language-anki/SKILL.md)
