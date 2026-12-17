@@ -44,3 +44,6 @@ Each object: concept_id (local grouping), card_type, learning_target, front, bac
 For the legacy Mandarin deck use its archived course-specific profile in profiles/mandarin-original-skill.md, with its strict direction coverage, Pinyin in grammar prompts, voices Alice/Jessica, 0.6-second pause and tone-number contrast format. These are not universal requirements. Other languages may need gender/article, suffix, register, script or tone practice; examples are illustrations, not a closed list of supported languages.
 
 Final question: What concrete thing can the learner now understand, say, hear or write better? If the answer is merely a linguistic term, reject the card.
+
+## Deck-inspired exemplar selection
+Before creating grammar cards, consult the deck-inspired section of EXAMPLE_SCENES.md and the focused benchmark in research/PRACTICE_REVIEW.md. Use original examples: one form in a cloze, one meaning in context, one position, one highlighted correction, or one collocation. Use Kaishi-like focus and optional context; course-sequenced grammar like Jlab/Bunpro; KOFI-like one-form inflection drills. Never reproduce their content or equate rating counts with quality. Keep explanations separate, permit genuine alternative answers, and replace any sample's explicitly marked rejected/ambiguous wording before producing a card.
