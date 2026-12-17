@@ -1,11 +1,11 @@
-# Privacy notice — Anki Language Learning
+# Privacy notice — Language Flashcards
 
 **Effective: 17 December 2026**  
 **Publisher:** waldm_dev (individual project maintainer; [project repository](https://github.com/Waldmann-dev/ANKI-language-MCP)).
 
 ## Scope
 
-This notice covers version 2.0.0 of the free, skills-only Anki Language Learning plugin for ChatGPT/Codex. The separately published MCP server is not connected to this plugin; deployments or integrations operated by others are outside this notice.
+This notice covers version 2.0.0 of the free, skills-only Language Flashcards plugin for ChatGPT/Codex. The separately published MCP server is not connected to this plugin; deployments or integrations operated by others are outside this notice.
 
 ## Data processing
 
