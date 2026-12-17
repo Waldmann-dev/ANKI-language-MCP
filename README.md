@@ -1,6 +1,6 @@
 # Language Flashcards
 
-> **Handbook: [How Learning Works](HOW_LEARNING_WORKS.md)** — the science of understanding, active recall, spaced repetition, automaticity and transfer, with practical learning and flashcard examples.
+> Optional reading: [How Learning Works](HOW_LEARNING_WORKS.md) — a separate research handbook, not part of the operational skill instructions.
 
 A research-informed, language-independent Agent Skill and Model Context Protocol (MCP) server for creating, auditing and repairing language flashcard drafts. Output can be plain flashcards (text, table or CSV) or an Anki-ready draft — Anki is one optional output/import format, not a requirement. Supports **any natural language**, including languages with no special profile. German, English, Turkish, Mandarin, French, Spanish, Japanese and Arabic are worked examples, not a closed list.
 
@@ -12,15 +12,15 @@ These ten rules summarize the authoring standard applied by the Agent Skill when
 
 | Rule | What the skill applies | How it is checked |
 |---|---|---|
-| **R1 · One target** | One independently assessable retrieval operation per card. | Semantic review |
+| **R1 · One target** | One independently assessable fact or language skill per card. | Semantic review |
 | **R2 · Keep it short** | Answer: 2–3 seconds. Entire card: max. 10 seconds. Usually 1–2 lines; max. 4. | Line/length lint + timing review |
 | **R3 · Clear prompts** | One intended answer; no trivia, tricks, yes/no or unnecessary jargon. | Limited prompt lint + review |
 | **R4 · Use the language** | Ask what to say, understand or where to place a form — never just the name of a grammar rule. | Terminology/coverage lint + review |
-| **R5 · Active recall** | Recall before reveal; correct feedback afterward. Achievable challenge. | Semantic review |
-| **R6 · Useful context** | One short, natural example with mostly known words; respect stricter profiles. | Example/prerequisite lint + review |
-| **R7 · Separate skills** | Match practice to real use; separate recognition, production, listening and speaking as needed. | Coverage suggestions + review |
+| **R5 · Active recall** | Recall before reveal; correct feedback afterward. No answer leakage. | Semantic review |
+| **R6 · Useful context** | One short, natural example using known words; choose realistic situations. | Example/prerequisite lint + review |
+| **R7 · Separate skills** | Train recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately. | Coverage suggestions + review |
 | **R8 · Focused contrasts and audio** | Exactly two items per comparison; one difference. Verified audio, labeled controls; listening before recall, speaking reference afterward. | Pair/audio metadata lint + review |
-| **R9 · Spaced repetition and repair** | Let your flashcard app (e.g. Anki) schedule reviews; Again for forgotten answers. Diagnose recurring failures; mandatory review after 20 encounters at 0% success. | Scheduler + review history |
+| **R9 · Spaced repetition and repair** | Let your flashcard app (e.g. Anki) schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success. | Scheduler + review history |
 | **R10 · Protect the deck** | Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes. | ID/import review |
 
 **Example — grammar in a real situation**
@@ -32,17 +32,12 @@ These ten rules summarize the authoring standard applied by the Agent Skill when
 
 The skill uses short examples and feedback without turning them into additional graded tasks. See [example scenes in eight languages](EXAMPLE_SCENES.md).
 
-**Evidence and scope:** R5 (retrieval and feedback) and the spacing part of R9 have strong empirical support. R7 (task-specific practice) is also well supported. R1/R3/R4/R6/R8 apply learning science to card design, but exact card counts, example counts, time limits (R2), and the repair cutoff are chosen heuristics. R10 protects data. The linter checks selected formal properties; semantic accuracy, naturalness, timing and transfer require human/AI review.
-
-**Learning workflow:** Understand with a worked example → choose one retrieval operation → recall and correct → repeat over time → fade support and vary context or speakers when useful → check real-world transfer. Diagnose persistent errors rather than merely repeating more often.
-
-[How learning works — research synthesis and evidence for R1–R10](research/HOW_LEARNING_WORKS.md) · [Full rules](LANGUAGE_LEARNING_RULES.md)
+**Evidence and scope:** Active recall and spaced repetition are research-supported learning principles. The time limits, one-target policy and no-terminology rule are project design choices. The MCP validator detects selected formal issues; the AI or a reviewer must still check meaning, accuracy, naturalness, timing and audio. No formal check alone approves a card for use or import.
 
 ## Further reading and skill files
 - [Full Markdown rules and research](LANGUAGE_LEARNING_RULES.md) — complete authoring standard and bibliography
 - [Eight example scenes and good/bad card patterns](EXAMPLE_SCENES.md)
 - [Blogs, videos and public shared-deck benchmark](research/PRACTICE_REVIEW.md)
-- [How learning works — evidence, effect sizes and limitations](research/HOW_LEARNING_WORKS.md)
 - [Agent Skill](.agents/skills/language-anki/SKILL.md)
 - [Original Mandarin research and course rules](research/MANDARIN_ORIGINAL_RULEBOOK.md) (historical, optional)
 - [Optional legacy Mandarin profile](profiles/mandarin-original-skill.md)
