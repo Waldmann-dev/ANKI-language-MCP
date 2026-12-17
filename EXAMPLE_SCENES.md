@@ -87,3 +87,20 @@ Bad: "What are all the rules?" Good: one pattern in a familiar situation.
 Bad: bare “bank” → two meanings. Good: bank (financial institution) → one target; river bank separately.
 Bad: target word visible in a production question. Good: unambiguous meaning/context with target hidden.
 Bad: lengthy sentence audio plus translation, spelling and grammar all graded. Good: separate listening meaning, spelling and form cards only when needed.
+
+## From acquisition to automation and transfer
+
+Use these as optional design patterns, not a mandatory three-card sequence. Teach the construction before the first card. Each row still tests only one operation. Context must be comprehensible; strict profiles require known words. If a learner already transfers the skill reliably, skip extra cards.
+
+| Language / concept | Acquisition (one supported operation) | Automation or transfer (separate card if needed) |
+|---|---|---|
+| German: polite request | Teach "Ich hätte gern …". Prompt: Ich hätte gern ___ Kaffee. (a coffee) → einen | At a bakery: Ich hätte gern ___ Brötchen. (a bread roll) → ein. This changes the article form; teach it first and link the distinct form to the same construction. |
+| English: repeat a request | Prompt: Could you ___ that again? (repeat using say) → say | Prompt: You didn't catch a colleague's words. Politely ask them to say it again. → Could you say that again? Accept natural equivalents unless a particular construction is explicitly required. |
+| Turkish: direction suffix | After teaching okul + -a: Okul___ gidiyorum. (to school) → -a | In a new familiar context: Ev___ gidiyorum. (home) → -e. Teach the relevant variant first; don't mistake a different suffix for an already mastered one. |
+| Mandarin: 吗 (ma) | Prompt: Where do you put 吗 (ma) in a yes/no question? → At the end. | Prompt: Ask if a classmate is busy, using 吗 (ma). → 你忙吗？ (nǐ máng ma?). A separate application operation; not a yes/no trivia question. |
+
+**Transfer without changing the graded target:** after the English learner has acquired the word "missed", test "I ___ my train. (failed to catch)" and later, if needed, "I ___ my bus. (failed to catch)" on separate cards, with familiar contexts. Accept only the intended sense and form, or state the intended collocation. Do not create duplicates without a reason.
+
+**Listening vs speaking:** for English "ship", use verified audio alone → identify the word (listening/form), written "ship" → say it aloud then compare with audio (speaking), and, if a confusion persists, verified audio for "ship" and "sheep" → distinguish the vowel (contrast). Add a new speaker in later listening practice only when permitted by the deck profile. Audio examples here are plans, not existing recordings.
+
+**Repair example:** if a learner repeatedly answers *for* instead of *since*, first establish both uses separately. Then test "I've lived here ___ 2020." → since. Use a short feedback example rather than a list of rules. Check actual learner history and known vocabulary before diagnosing; do not infer a scheduling failure from the mistake.
