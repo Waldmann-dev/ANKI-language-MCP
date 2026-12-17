@@ -21,7 +21,7 @@ Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes
 - **R9 — Spaced repetition and repair:** Let your flashcard app (e.g. Anki) schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success.
 - **R10 — Protect the deck:** Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes.
 
-For R6/R8: a true contrast pair may have two examples; separate example sentences onto new lines. Use simple mouth cues, no IPA by default, one speaker per card by default, and never invent audio or IDs. For R9: Hard only for correct but effortful recall; investigate prerequisites, ambiguity, interference and overload before repeating a failing card. The 10-second limit is a project design rule, not a universal scientific threshold.
+For grammar pattern/usage cards, keep the short transferable rule or function as the main answer and the concrete example in the separate gray example box. For R6/R8: a true contrast pair may have two examples; separate example sentences onto new lines. Use simple mouth cues, no IPA by default, one speaker per card by default, and never invent audio or IDs. For R9: Hard only for correct but effortful recall; investigate prerequisites, ambiguity, interference and overload before repeating a failing card. The 10-second limit is a project design rule, not a universal scientific threshold.
 
 ## Choose a card type
 - vocabulary_recognition / vocabulary_production: one meaning or form, meaningful directions.

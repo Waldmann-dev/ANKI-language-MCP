@@ -30,9 +30,11 @@ These ten rules summarize the authoring standard applied by the Agent Skill when
 | What is the grammatical case of *einen*? | Ich hätte gern ___ Kaffee. (a coffee) → **einen** |
 | Explain every use of a Turkish suffix. | Okul___ gidiyorum. (to school) → **-a** |
 
-The skill uses short examples and feedback without turning them into additional graded tasks. See [example scenes in eight languages](EXAMPLE_SCENES.md).
+The skill uses short examples and feedback without turning them into additional graded tasks. On grammar rule cards, the main answer is the transferable rule; the gray example box contains the concrete language example. See [example scenes in eight languages](EXAMPLE_SCENES.md).
 
 **Evidence and scope:** Active recall and spaced repetition are research-supported learning principles. The time limits, one-target policy and no-terminology rule are project design choices. The MCP validator detects selected formal issues; the AI or a reviewer must still check meaning, accuracy, naturalness, timing and audio. No formal check alone approves a card for use or import.
+
+**Practical foundations:** [SuperMemo](https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge), [Refold](https://refold.la/roadmap/library/learning-words-with-anki), [Fluent Forever](https://blog.fluent-forever.com/gallery/) and [public language-deck examples](research/PRACTICE_REVIEW.md). The original Mandarin rulebook uses the version before the additional spaced-retrieval research chapter.
 
 ## Further reading and skill files
 - [Full Markdown rules and research](LANGUAGE_LEARNING_RULES.md) — complete authoring standard and bibliography

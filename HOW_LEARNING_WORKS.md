@@ -9,7 +9,7 @@ This handbook is for learners, teachers and authors of flashcards, in any subjec
 
 **Central principle:** Understand what you are learning. Retrieve it without the answer in view. Correct your errors. Return to it over time. Practice using it in the situations where you need it.
 
-For executable flashcard instructions, see the [authoring rules](LANGUAGE_LEARNING_RULES.md), [Agent Skill](.agents/skills/language-anki/SKILL.md) and [worked scenes](EXAMPLE_SCENES.md). For detailed evidence and access limitations, see the [research synthesis](research/HOW_LEARNING_WORKS.md), [original Mandarin research](research/MANDARIN_ORIGINAL_RULEBOOK.md) and [practice benchmark](research/PRACTICE_REVIEW.md).
+For executable flashcard instructions, see the [authoring rules](LANGUAGE_LEARNING_RULES.md), [Agent Skill](.agents/skills/language-anki/SKILL.md) and [worked scenes](EXAMPLE_SCENES.md). For detailed evidence and access limitations, see the [research synthesis](research/HOW_LEARNING_WORKS.md), [original Mandarin research and later spaced-retrieval chapter](research/MANDARIN_EXTENDED_RULEBOOK.md) and [practice benchmark](research/PRACTICE_REVIEW.md).
 
 ## Contents
 

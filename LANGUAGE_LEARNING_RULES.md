@@ -36,7 +36,7 @@ Course → unit → scene → concept → retrieval target. Link concepts with t
 ## 3. Card selection
 Vocabulary: train receptive and productive directions when both are learning goals. Prefer one meaning per card. For beginners in a comprehensive deck, plan both directions and relevant hearing/speaking; for input-focused mining, recognition first can be efficient, then add production for important active items. Do not force four cards for every word already mastered or irrelevant to the goal. Pronunciation is a distinct skill. Writing/character recall is optional according to goals. Check existing cards for companions.
 
-Grammar: two core cards per genuinely new construction: (1) position/pattern or form, (2) meaning/use or interpretation. Optional third card is a constrained completion, transformation or repair targeting one operation; do not generate full grammar tables as answers. Morphology (case, agreement, tense, suffix) gets a small inflection-in-context task, not a terminology quiz. Separate exceptions only when necessary.
+Grammar: two core cards per genuinely new construction: (1) position/pattern or form, (2) meaning/use or interpretation. On a pattern or usage card, put the short transferable rule or function in the main answer and the concrete translated example in the separate gray example box. If the question asks for a particular form instead, answer that form. Optional third card is a constrained completion, transformation or repair targeting one operation; do not generate full grammar tables as answers. Morphology (case, agreement, tense, suffix) gets a small inflection-in-context task, not a terminology quiz. Separate exceptions only when necessary.
 
 Sentence mining: select a short authentic line from a text/dialogue the learner understood. One new target (roughly i+1, an authoring heuristic, not a measured law); familiar context, one sense; trim extraneous text without changing meaning. Include source/timestamp only in metadata. If a sentence contains several new targets, teach prerequisites or extract separate cards. No blanket translation of complex sentences or every word in a source.
 
@@ -53,29 +53,16 @@ Use image→word for unambiguous concrete nouns/actions when relevant; avoid dec
 
 See EXAMPLE_SCENES.md for concrete patterns in several languages and a recipe for unlisted languages.
 
-## 5. Evidence and limits
-Retrieval practice and distributed practice have strong evidence; combining them across sessions is often called successive relearning. Recall should require a real attempt, not visual familiarity. Correct feedback after a mistake matters. Timing depends on learning history and retention horizon; there is no universal 1–3–7-day schedule. FSRS is a scheduler, not a card designer. Again = incorrect or not recalled; Hard = correct with effort. Desired retention 90% is a reasonable configurable starting point, not an experimentally optimal number for every learner.
+## 5. Practical foundations
 
-Research on L2 vocabulary, comprehension/production grammar instruction, interleaving and phonetic training supports matching practice to the target skill. It does not show that learning terminology alone makes someone fluent, nor that banning terminology itself has been experimentally tested. No fixed card count or universal ratio of cards to immersion. Anki complements real reading, listening, conversation, writing and feedback.
+The authoring workflow follows the original project rules and practical guidance from established language-learning resources:
 
-Key research:
-- Karpicke & Roediger (2008), retrieval of foreign vocabulary: https://doi.org/10.1126/science.1152408
-- Dunlosky et al. (2013), review of learning techniques: https://doi.org/10.1177/1529100612453266
-- Cepeda et al. (2006), spacing meta-analysis: https://doi.org/10.1037/0033-2909.132.3.354
-- Cepeda et al. (2008), retention horizon: https://doi.org/10.1111/j.1467-9280.2008.02209.x
-- Rowland (2014), testing effect: https://pubmed.ncbi.nlm.nih.gov/25150680/
-- Pashler et al. (2005), corrective feedback: https://pubmed.ncbi.nlm.nih.gov/15641900/
-- Kim & Webb (2022), L2 spacing meta-analysis: https://doi.org/10.1111/lang.12479
-- Latimier et al. (2021), spaced retrieval: https://doi.org/10.1007/s10648-020-09572-8
-- Carpenter, Pan & Butler (2022), spacing and retrieval: https://doi.org/10.1038/s44159-022-00089-1
-- Webb et al. (2020), intentional L2 vocabulary activities: https://eric.ed.gov/?id=EJ1277328
-- Spada & Tomita (2010), grammar instruction: https://doi.org/10.1111/j.1467-9922.2010.00562.x
-- Shintani, Li & Ellis (2013), comprehension vs production grammar instruction: https://doi.org/10.1111/lang.12001
-- Nation (2007), Four Strands (pedagogical framework): https://doi.org/10.2167/illt039.0
-- Wozniak, Twenty rules (practice guidance, not controlled trial): https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge
-- Anki manual: https://docs.ankiweb.net/
+- [SuperMemo: Twenty rules of formulating knowledge](https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge) — minimum information, unambiguous cues, avoiding overloaded cards.
+- [Refold: Learning words with Anki](https://refold.la/roadmap/library/learning-words-with-anki) and [Sentence Mining](https://refold.la/roadmap/library/sentence-mining) — useful vocabulary, familiar context and authentic examples.
+- [Fluent Forever: card gallery](https://blog.fluent-forever.com/gallery/) and [ear training](https://blog.fluent-forever.com/ear-training-flashcards/) — separate sound discrimination, pronunciation, form and meaning.
+- [Anki manual](https://docs.ankiweb.net/) — review scheduling and honest grading.
 
-The original Mandarin research document and its detailed spacing/recall chapter are retained in research/MANDARIN_ORIGINAL_RULEBOOK.md for provenance. Its project-specific claims and source-access statements are historical; do not treat them as independently reverified by this migration. See research/PRACTICE_REVIEW.md for newly checked public examples, source limits and conflicts. The universal standard incorporates the original seven-phase process: setup, understand, select, formulate, QA, review, maintain.
+See [the practice benchmark](research/PRACTICE_REVIEW.md) for examples of public language decks and the limitations of that review. The [original Mandarin rulebook](research/MANDARIN_ORIGINAL_RULEBOOK.md) is the December 16 version before the later dedicated spaced-retrieval chapter. These are practical authoring guides, not evidence that every exact card rule is optimal. Let the flashcard app schedule reviews; recall before revealing the answer, and mark forgotten answers Again. Do not prescribe fixed intervals or a retention setting. Extended research is optional reading, not an additional authoring requirement.
 
 ## 6. Review and QA
 Start with a sustainable load, e.g. 5–10 new cards/day, adjust to actual review time. Stop introducing new material if reviews pile up; do not hide backlog by default. Mark difficult items for batch revision. Compare performance in new utterances, not just Anki scores.
