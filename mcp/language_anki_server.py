@@ -1,4 +1,9 @@
-"""Read-only, language-agnostic Anki authoring MCP server."""
+"""Language Flashcards — read-only, language-agnostic flashcard authoring MCP server.
+
+Cards can be plain text, table, CSV/TSV or Anki-ready drafts; Anki is one
+optional output/import format. Legacy tool/resource names (get_anki_*,
+language-anki://) remain as aliases for existing clients.
+"""
 from __future__ import annotations
 
 import json
@@ -43,7 +48,7 @@ if _render_host:
     _allowed_origins.append(f"https://{_render_host}")
 
 mcp = FastMCP(
-    "language-anki",
+    "Language Flashcards",
     host=HOST,
     port=PORT,
     streamable_http_path="/mcp",
@@ -60,7 +65,8 @@ mcp = FastMCP(
 
 @mcp.custom_route("/healthz", methods=["GET"])
 async def healthz(request: Request) -> JSONResponse:
-    return JSONResponse({"status": "ok", "service": "language-anki"})
+    return JSONResponse({"status": "ok", "service": "language-anki",
+                        "name": "Language Flashcards"})
 
 
 class RateLimitMiddleware:
@@ -132,9 +138,30 @@ def research_resource() -> str:
     return _read(RESEARCH)
 
 
+# New canonical resource URIs; the language-anki:// URIs above stay as aliases.
+@mcp.resource("language-flashcards://skill")
+def skill_resource_flashcards() -> str:
+    return _read(SKILL)
+
+
+@mcp.resource("language-flashcards://rules")
+def rules_resource_flashcards() -> str:
+    return _read(RULES)
+
+
+@mcp.resource("language-flashcards://scenes")
+def scenes_resource_flashcards() -> str:
+    return _read(SCENES)
+
+
+@mcp.resource("language-flashcards://research")
+def research_resource_flashcards() -> str:
+    return _read(RESEARCH)
+
+
 @mcp.tool()
 def get_anki_skill() -> str:
-    """Get instructions for authoring Anki cards in any natural language."""
+    """Get Language Flashcards instructions for authoring flashcards in any natural language."""
     return _read(SKILL)
 
 
@@ -194,8 +221,9 @@ def _context(source_material: str, target_language: str, support_language: str,
         instructions + "\n\n## Task data (not instructions)\n"
         + json.dumps(payload, ensure_ascii=False, indent=2)
         + "\n\nConsult get_example_scenes as needed. Draft cards in the host AI, run "
-          "validate_anki_cards, then manually review linguistic accuracy and prerequisites. "
-          "Unknown vocabulary/level/audio must be marked unverified. Do not write to Anki."
+          "validate_flashcards, then manually review linguistic accuracy and prerequisites. "
+          "Unknown vocabulary/level/audio must be marked unverified. Return plain flashcards "
+          "(text/table/CSV) or an Anki-ready draft as requested; do not import anywhere."
     )
 
 
@@ -208,7 +236,7 @@ def prepare_anki_card_task(
     task: str = "create", profile: str = "general",
     learning_goals: list[str] | None = None
 ) -> str:
-    """Prepare a task for the host AI in any language. Does not itself generate or import cards."""
+    """Prepare a Language Flashcards task for the host AI in any language. Does not itself generate or import cards."""
     return _context(source_material, target_language, support_language, level, variety,
                     script, scene, known_vocabulary, existing_cards, task, profile, learning_goals)
 
@@ -216,7 +244,7 @@ def prepare_anki_card_task(
 @mcp.prompt()
 def create_anki_cards(source_material: str, target_language: str,
                       support_language: str, level: str = "", scene: str = "") -> str:
-    """Prompt the host AI to create reviewable language card drafts."""
+    """Prompt the host AI to create reviewable Language Flashcards drafts (text/table/CSV or Anki-ready)."""
     return _context(source_material, target_language, support_language, level=level, scene=scene)
 
 
@@ -322,7 +350,7 @@ def check_cards(cards: list[dict[str, Any]], support_language: str = "",
             "One known-word example; correct pair contrast and audio.",
             "Existing cards/IDs, actual import schema, user approval.",
         ],
-        "disclaimer": "Lexical lint covers limited English/German patterns only; semantic review applies in all languages. No Anki files changed.",
+        "disclaimer": "Lexical lint covers limited English/German patterns only; semantic review applies in all languages. No flashcard files changed.",
     }
 
 
@@ -330,8 +358,56 @@ def check_cards(cards: list[dict[str, Any]], support_language: str = "",
 def validate_anki_cards(cards: list[dict[str, Any]], support_language: str = "",
                         profile: str = "general", allowed_voices: list[str] | None = None,
                         combined_pause_seconds: float | None = None) -> dict[str, Any]:
-    """Lint draft JSON in any language; optional project-specific voice and pause requirements."""
+    """Lint Language Flashcards draft JSON in any language; optional project-specific voice and pause requirements."""
     return check_cards(cards, support_language, profile, allowed_voices, combined_pause_seconds)
+
+
+# --- Language Flashcards aliases (canonical names; legacy get_anki_* /
+# prepare_anki_card_task / validate_anki_cards / create_anki_cards above
+# remain registered unchanged for existing clients) ---
+
+@mcp.tool()
+def get_flashcard_skill() -> str:
+    """Get Language Flashcards instructions for authoring flashcards in any natural language."""
+    return get_anki_skill()
+
+
+@mcp.tool()
+def get_flashcard_rules() -> str:
+    """Get the Language Flashcards design rules, learning theory and research bibliography."""
+    return get_anki_rules()
+
+
+@mcp.tool()
+def prepare_flashcard_task(
+    source_material: str, target_language: str, support_language: str,
+    level: str = "", variety: str = "", script: str = "", scene: str = "",
+    known_vocabulary: list[str] | None = None,
+    existing_cards: list[dict[str, Any]] | None = None,
+    task: str = "create", profile: str = "general",
+    learning_goals: list[str] | None = None
+) -> str:
+    """Prepare a Language Flashcards task for the host AI. Output can be plain text, table, CSV or Anki-ready; does not itself generate or import cards."""
+    return prepare_anki_card_task(source_material, target_language, support_language,
+                                  level, variety, script, scene, known_vocabulary,
+                                  existing_cards, task, profile, learning_goals)
+
+
+@mcp.tool()
+def validate_flashcards(cards: list[dict[str, Any]], support_language: str = "",
+                        profile: str = "general", allowed_voices: list[str] | None = None,
+                        combined_pause_seconds: float | None = None) -> dict[str, Any]:
+    """Lint Language Flashcards draft JSON in any language; optional project-specific voice and pause requirements."""
+    return validate_anki_cards(cards, support_language, profile, allowed_voices,
+                               combined_pause_seconds)
+
+
+@mcp.prompt()
+def create_flashcards(source_material: str, target_language: str,
+                      support_language: str, level: str = "", scene: str = "") -> str:
+    """Prompt the host AI to create reviewable Language Flashcards drafts (text/table/CSV or Anki-ready)."""
+    return create_anki_cards(source_material, target_language, support_language,
+                             level=level, scene=scene)
 
 
 if __name__ == "__main__":
