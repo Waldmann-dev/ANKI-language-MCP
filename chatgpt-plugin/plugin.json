@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "anki-language-learning",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Language Flashcards: create and audit language-learning flashcards (plain text, table, CSV or Anki-ready) using evidence-informed retrieval practice, spaced repetition, realistic scenes, and practical grammar in any language.",
   "author": {
     "name": "Waldmann-dev",
