@@ -74,7 +74,7 @@ For a local Streamable HTTP client:
 ```sh
 python mcp/language_anki_server.py --http
 ```
-URL: http://127.0.0.1:8000/mcp (health check: http://127.0.0.1:8000/healthz). By default the HTTP server binds to loopback only.
+URL: http://127.0.0.1:8000/mcp (health check: http://127.0.0.1:8000/healthz). By default the HTTP server binds to loopback only. The health check includes a SHA-256 fingerprint of the active skill/rules files and the Render Git commit when available, so deployments can be checked without changing the MCP interface.
 
 ## Public hosting on Render
 `render.yaml` in the repository root deploys this server as a free Render web service (Frankfurt): connect the repository at dashboard.render.com (New → Web Service, or Blueprint) and Render picks up build/start commands and the `/healthz` health check automatically. The public MCP endpoint is then `https://<service-name>.onrender.com/mcp` — add that URL as a custom MCP server in a compatible client (e.g. ChatGPT, Claude, Cursor).

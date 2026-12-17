@@ -1,6 +1,12 @@
+import asyncio
+import json
 import unittest
 
-from language_anki_server import check_cards, _context, skill_resource, scenes_resource
+from language_anki_server import (
+    check_cards, _context, skill_resource, scenes_resource, rules_resource,
+    get_flashcard_skill, get_flashcard_rules, get_language_profile,
+    prepare_flashcard_task, ruleset_revision, healthz,
+)
 
 
 class Checks(unittest.TestCase):
@@ -47,6 +53,26 @@ class Checks(unittest.TestCase):
     def test_resources(self):
         self.assertIn("name: language-anki", skill_resource())
         self.assertIn("Turkish", scenes_resource())
+
+
+    def test_practical_rules_are_served(self):
+        self.assertEqual(get_flashcard_skill(), skill_resource())
+        self.assertEqual(get_flashcard_rules(), rules_resource())
+        self.assertIn("Recognition after reveal does not count as recall", get_flashcard_skill())
+        self.assertIn("Three findings worth applying", get_flashcard_rules())
+        self.assertIn("Refold", get_flashcard_rules())
+        self.assertIn("Fluent Forever", get_flashcard_rules())
+        context = prepare_flashcard_task("three books", "Mandarin", "English")
+        self.assertIn("gray example box", context)
+        self.assertIn("short rule or function as the main answer", context)
+        self.assertNotIn("## 11. Vertiefung", get_language_profile("mandarin-original"))
+
+    def test_health_reports_actual_ruleset(self):
+        response = asyncio.run(healthz(None))
+        data = json.loads(response.body)
+        self.assertEqual(data["status"], "ok")
+        self.assertEqual(data["ruleset_revision"], ruleset_revision())
+        self.assertRegex(data["ruleset_revision"], r"^[0-9a-f]{64}$")
 
 
 if __name__ == "__main__":

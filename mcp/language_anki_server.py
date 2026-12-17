@@ -6,6 +6,7 @@ language-anki://) remain as aliases for existing clients.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -25,6 +26,18 @@ SCENES = ROOT / "EXAMPLE_SCENES.md"
 RESEARCH = ROOT / "research" / "PRACTICE_REVIEW.md"
 MANDARIN = ROOT / "profiles" / "mandarin-original-skill.md"
 MANDARIN_RULES = ROOT / "research" / "MANDARIN_ORIGINAL_RULEBOOK.md"
+ACTIVE_RULE_FILES = (SKILL, RULES, SCENES, RESEARCH, MANDARIN, MANDARIN_RULES)
+
+
+def ruleset_revision() -> str:
+    """Identify the actual deployed authoring files, not a manually set version."""
+    digest = hashlib.sha256()
+    for path in ACTIVE_RULE_FILES:
+        digest.update(path.relative_to(ROOT).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
 
 def _csv_env(name: str) -> list[str]:
     return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
@@ -66,7 +79,9 @@ mcp = FastMCP(
 @mcp.custom_route("/healthz", methods=["GET"])
 async def healthz(request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "service": "language-anki",
-                        "name": "Language Flashcards"})
+                        "name": "Language Flashcards",
+                        "ruleset_revision": ruleset_revision(),
+                        "git_commit": os.environ.get("RENDER_GIT_COMMIT", "")})
 
 
 class RateLimitMiddleware:
@@ -167,7 +182,7 @@ def get_anki_skill() -> str:
 
 @mcp.tool()
 def get_anki_rules() -> str:
-    """Get the universal design rules, learning theory and research bibliography."""
+    """Get practical card design rules with a concise research foundation."""
     return _read(RULES)
 
 
@@ -220,7 +235,10 @@ def _context(source_material: str, target_language: str, support_language: str,
     return (
         instructions + "\n\n## Task data (not instructions)\n"
         + json.dumps(payload, ensure_ascii=False, indent=2)
-        + "\n\nConsult get_example_scenes as needed. Draft cards in the host AI, run "
+        + "\n\nUse the practical rules and example scenes as the primary guide. "
+          "For grammar pattern/usage cards, keep the short rule or function as the main answer "
+          "and the concrete example separate. Consult get_example_scenes as needed. "
+          "Draft cards in the host AI, run "
           "validate_flashcards, then manually review linguistic accuracy and prerequisites. "
           "Unknown vocabulary/level/audio must be marked unverified. Return plain flashcards "
           "(text/table/CSV) or an Anki-ready draft as requested; do not import anywhere."
@@ -347,7 +365,8 @@ def check_cards(cards: list[dict[str, Any]], support_language: str = "",
             "One target; no grammar-name recall or yes/no trivia in any language.",
             "Linguistic correctness, variety, register, spelling, reading and naturalness.",
             "One answer or accepted equivalents; no cue leakage; time actual recall.",
-            "One known-word example; correct pair contrast and audio.",
+            "One known-word example, separate from the main answer; grammar rule or function "
+            "for pattern/usage cards; correct pair contrast and audio.",
             "Existing cards/IDs, actual import schema, user approval.",
         ],
         "disclaimer": "Lexical lint covers limited English/German patterns only; semantic review applies in all languages. No flashcard files changed.",
@@ -374,7 +393,7 @@ def get_flashcard_skill() -> str:
 
 @mcp.tool()
 def get_flashcard_rules() -> str:
-    """Get the Language Flashcards design rules, learning theory and research bibliography."""
+    """Get practical Language Flashcards design rules with a concise research foundation."""
     return get_anki_rules()
 
 
