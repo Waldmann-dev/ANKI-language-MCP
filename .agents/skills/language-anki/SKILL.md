@@ -8,8 +8,20 @@ metadata:
 # Universal language Anki skill
 Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes](../../../EXAMPLE_SCENES.md), and [practice benchmark](../../../research/PRACTICE_REVIEW.md). Through MCP call get_anki_rules and get_example_scenes. No language profile is required. Set target language, explanation language, level, dialect, script, known words, existing cards, source and learning goals. If these are missing use explicit assumptions or flag blockers, never invent course coverage.
 
-## Hard gates
-Exactly one assessable retrieval target. Answer readable in 2–3 s, total prompt/recall at most 10 s, usually 1–2 lines and never over 4. No yes/no, trivia, technical grammar-name questions or multi-item lists. Use short real situations and natural language; grammar is about position/form and meaning/use, not labels. Hide answers until attempt. Feedback includes at most one known-word example, except a true contrast pair. Two comparisons only. Clear mouth cues and accurate audio; no IPA by default. Separate audio recognition and spoken production. Do not invent audio/IDs. Preserve note IDs where possible; no unauthorized import/delete/move/reorder/reset. After 20 encounters at 0% check card and prerequisites.
+## Hard gates (R1–R10)
+
+- **R1 — One target:** One independently assessable fact or language skill per card.
+- **R2 — Keep it short:** Answer: 2–3 seconds. Entire card: max. 10 seconds. Usually 1–2 lines; max. 4.
+- **R3 — Clear prompts:** One intended answer; no trivia, tricks, yes/no or unnecessary jargon.
+- **R4 — Use the language:** Ask what to say, understand or where to place a form — never just the name of a grammar rule.
+- **R5 — Active recall:** Recall before reveal; correct feedback afterward. No answer leakage.
+- **R6 — Useful context:** One short, natural example using known words; choose realistic situations.
+- **R7 — Separate skills:** Train recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately.
+- **R8 — Focused contrasts and audio:** Exactly two items per comparison; one difference. Verified audio, labeled controls; listening before recall, speaking reference afterward.
+- **R9 — Spaced repetition and repair:** Let Anki schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success.
+- **R10 — Protect the deck:** Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes.
+
+For R6/R8: a true contrast pair may have two examples; separate example sentences onto new lines. Use simple mouth cues, no IPA by default, one speaker per card by default, and never invent audio or IDs. For R9: Hard only for correct but effortful recall; investigate prerequisites, ambiguity, interference and overload before repeating a failing card. The 10-second limit is a project design rule, not a universal scientific threshold.
 
 ## Choose a card type
 - vocabulary_recognition / vocabulary_production: one meaning or form, meaningful directions.
