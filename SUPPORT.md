@@ -1,4 +1,4 @@
-# Support — Anki Language Learning
+# Support — Language Flashcards
 
 **Maintainer:** waldm_dev  
 **Project:** Free, independent language-learning flashcard skill.
