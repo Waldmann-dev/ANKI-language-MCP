@@ -81,6 +81,10 @@ For the optional legacy Mandarin deck, read both Mandarin references.
         assert json.loads(z.read("plugin.json"))["name"] == manifest["name"]
         for n in z.namelist():
             z.read(n).decode("utf-8")
+    # Legacy filename kept so the existing GitHub Actions workflow
+    # (which this token cannot update) keeps finding its artifact.
+    legacy = OUT / "anki-language-learning.zip"
+    legacy.write_bytes(path.read_bytes())
     print(f"Built {path} ({path.stat().st_size} bytes)")
     return path
 
