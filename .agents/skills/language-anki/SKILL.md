@@ -1,12 +1,12 @@
 ---
 name: language-anki
-description: Create, audit, repair and split language-learning Anki cards in any natural language using active recall, spaced repetition, practical grammar, sentence mining, realistic scenes, vocabulary, audio and strict one-target design. Use for card drafts, lesson material, TSV planning and review.
+description: Language Flashcards — create, audit, repair and split language-learning flashcards in any natural language using active recall, spaced repetition, practical grammar, sentence mining, realistic scenes, vocabulary, audio and strict one-target design. Output as plain text, table, CSV/TSV or Anki-ready drafts. Use for card drafts, lesson material and review.
 metadata:
   version: "2.0.0"
 ---
 
-# Universal language Anki skill
-Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes](../../../EXAMPLE_SCENES.md), and [practice benchmark](../../../research/PRACTICE_REVIEW.md). Through MCP call get_anki_rules and get_example_scenes. No language profile is required. Set target language, explanation language, level, dialect, script, known words, existing cards, source and learning goals. If these are missing use explicit assumptions or flag blockers, never invent course coverage.
+# Language Flashcards — universal language flashcard skill
+Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes](../../../EXAMPLE_SCENES.md), and [practice benchmark](../../../research/PRACTICE_REVIEW.md). Through MCP call get_flashcard_rules and get_example_scenes. No language profile is required. Set target language, explanation language, level, dialect, script, known words, existing cards, source and learning goals. If these are missing use explicit assumptions or flag blockers, never invent course coverage.
 
 ## Hard gates (R1–R10)
 
@@ -18,7 +18,7 @@ Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes
 - **R6 — Useful context:** One short, natural example using known words; choose realistic situations.
 - **R7 — Separate skills:** Train recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately.
 - **R8 — Focused contrasts and audio:** Exactly two items per comparison; one difference. Verified audio, labeled controls; listening before recall, speaking reference afterward.
-- **R9 — Spaced repetition and repair:** Let Anki schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success.
+- **R9 — Spaced repetition and repair:** Let your flashcard app (e.g. Anki) schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success.
 - **R10 — Protect the deck:** Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes.
 
 For R6/R8: a true contrast pair may have two examples; separate example sentences onto new lines. Use simple mouth cues, no IPA by default, one speaker per card by default, and never invent audio or IDs. For R9: Hard only for correct but effortful recall; investigate prerequisites, ambiguity, interference and overload before repeating a failing card. The 10-second limit is a project design rule, not a universal scientific threshold.
@@ -35,8 +35,8 @@ For R6/R8: a true contrast pair may have two examples; separate example sentence
 1. Understand source, identify scene and communicative intent, introduce prerequisites.
 2. Choose high-utility target, check duplicates/existing companions.
 3. Formulate prompt and answer, separate feedback; use a single known-context target in mined sentences. Define valid alternative answers.
-4. Check language accuracy, natural usage, timing, semantic atomicity, answer leakage, prerequisite words, minimal-pair phonetics, audio and IDs. Run validate_anki_cards for lint. Fix and disclose blockers; a lint pass is not approval.
-5. Return reviewable draft JSON or table; inspect real import format before any explicitly authorized TSV or package. Don't perform import by default.
+4. Check language accuracy, natural usage, timing, semantic atomicity, answer leakage, prerequisite words, minimal-pair phonetics, audio and IDs. Run validate_flashcards for lint. Fix and disclose blockers; a lint pass is not approval.
+5. Return reviewable flashcards in the requested format — plain text, table, CSV/TSV, draft JSON or Anki-ready draft; inspect the real import format before any explicitly authorized TSV or package. Don't perform import by default.
 
 ## Draft contract (not import schema)
 Each object: concept_id (local grouping), card_type, learning_target, front, back. Optional example (feedback), examples_known (verified only), accepted_answers, source, existing_note_id (verified only), audio (voice, label, placement front/back, asset, asset_verified, optional combined/pause_seconds), items (exactly two for contrasts). Include the target/support language in task context; no fixed language for text. For an audio-only prompt use a neutral playback label without revealing target. If a profile or source requires special rules, apply them only to that task.
