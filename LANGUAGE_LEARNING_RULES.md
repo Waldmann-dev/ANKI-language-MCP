@@ -1,4 +1,4 @@
-# Language learning and Anki: universal authoring standard
+# Language Flashcards: universal authoring standard for language learning
 Version 2.0 — 2026-12-17
 
 Any natural language, with or without a dedicated profile. Set target language, explanation language, variety, level, script, course and learned prerequisites for each task. Do not silently default to Mandarin or English. Language-specific constraints override defaults only when supplied or explicitly selected.
