@@ -64,6 +64,13 @@ The authoring workflow follows the original project rules and practical guidance
 
 See [the practice benchmark](research/PRACTICE_REVIEW.md) for examples of public language decks and the limitations of that review. The [original Mandarin rulebook](research/MANDARIN_ORIGINAL_RULEBOOK.md) is the December 16 version before the later dedicated spaced-retrieval chapter. These are practical authoring guides, not evidence that every exact card rule is optimal. Let the flashcard app schedule reviews; recall before revealing the answer, and mark forgotten answers Again. Do not prescribe fixed intervals or a retention setting. Extended research is optional reading, not an additional authoring requirement.
 
+**Three findings worth applying:**
+- [Active recall (Karpicke & Roediger, 2008)](https://doi.org/10.1126/science.1152408): understand first, then retrieve without seeing the answer; correct errors immediately after the attempt. Recognizing a revealed answer is not successful recall.
+- [Spaced retrieval (Carpenter, Pan & Butler, 2022)](https://doi.org/10.1038/s44159-022-00089-1), supported by [Latimier et al. (2021)](https://doi.org/10.1007/s10648-020-09572-8): repeat successful retrieval across separate sessions rather than repeatedly rereading. Let the scheduler choose the intervals; the card author chooses the learning target.
+- [Transfer (Pan & Rickard, 2018)](https://doi.org/10.1037/bul0000151): practice the response you actually need. Hearing, speaking and understanding are distinct tasks; use a familiar example to connect them, and practice the language outside the cards.
+
+These findings reinforce the existing rules, not a new workflow. Keep the challenge in recalling the language, not in interpreting a complicated question. If a card repeatedly fails, check whether it was understood and whether its cue and answer are clear before adding repetitions.
+
 ## 6. Review and QA
 Start with a sustainable load, e.g. 5–10 new cards/day, adjust to actual review time. Stop introducing new material if reviews pile up; do not hide backlog by default. Mark difficult items for batch revision. Compare performance in new utterances, not just Anki scores.
 Check every card: one goal; short; no jargon; no spoiler; appropriate support language; target language correct; one example; known words; correct audio; companion directions where needed; existing ID/source checked. Automated lint is not a language expert, cannot measure actual reading time, and cannot approve import.

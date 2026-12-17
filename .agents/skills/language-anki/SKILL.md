@@ -14,11 +14,11 @@ Read [the universal rules](../../../LANGUAGE_LEARNING_RULES.md), [example scenes
 - **R2 — Keep it short:** Answer: 2–3 seconds. Entire card: max. 10 seconds. Usually 1–2 lines; max. 4.
 - **R3 — Clear prompts:** One intended answer; no trivia, tricks, yes/no or unnecessary jargon.
 - **R4 — Use the language:** Ask what to say, understand or where to place a form — never just the name of a grammar rule.
-- **R5 — Active recall:** Recall before reveal; correct feedback afterward. No answer leakage.
+- **R5 — Active recall:** Recall before reveal; correct feedback afterward. Recognition after reveal does not count as recall. No answer leakage.
 - **R6 — Useful context:** One short, natural example using known words; choose realistic situations.
-- **R7 — Separate skills:** Train recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately.
+- **R7 — Separate skills:** Train the response needed in real life: recognition and production as needed; grammar pattern and usage separately; hearing and speaking separately.
 - **R8 — Focused contrasts and audio:** Exactly two items per comparison; one difference. Verified audio, labeled controls; listening before recall, speaking reference afterward.
-- **R9 — Spaced repetition and repair:** Let your flashcard app (e.g. Anki) schedule reviews; Again for forgotten answers. Review cards after 20 encounters at 0% success.
+- **R9 — Spaced repetition and repair:** Repeat genuine recall across sessions; let your flashcard app (e.g. Anki) schedule reviews. Again for forgotten answers. Review cards after 20 encounters at 0% success.
 - **R10 — Protect the deck:** Preserve note IDs where possible; no unauthorized imports, deletes, moves or scheduling changes.
 
 For grammar pattern/usage cards, keep the short transferable rule or function as the main answer and the concrete example in the separate gray example box. For R6/R8: a true contrast pair may have two examples; separate example sentences onto new lines. Use simple mouth cues, no IPA by default, one speaker per card by default, and never invent audio or IDs. For R9: Hard only for correct but effortful recall; investigate prerequisites, ambiguity, interference and overload before repeating a failing card. The 10-second limit is a project design rule, not a universal scientific threshold.

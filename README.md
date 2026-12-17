@@ -32,7 +32,7 @@ These ten rules summarize the authoring standard applied by the Agent Skill when
 
 The skill uses short examples and feedback without turning them into additional graded tasks. On grammar rule cards, the main answer is the transferable rule; the gray example box contains the concrete language example. See [example scenes in eight languages](EXAMPLE_SCENES.md).
 
-**Evidence and scope:** Active recall and spaced repetition are research-supported learning principles. The time limits, one-target policy and no-terminology rule are project design choices. The MCP validator detects selected formal issues; the AI or a reviewer must still check meaning, accuracy, naturalness, timing and audio. No formal check alone approves a card for use or import.
+**Evidence and scope:** Active recall and spaced repetition are research-supported learning principles: understand first, recall without the answer, correct errors, and repeat retrieval over time. Practice the language skill you actually need. The time limits, one-target policy and no-terminology rule are project design choices. The MCP validator detects selected formal issues; the AI or a reviewer must still check meaning, accuracy, naturalness, timing and audio. No formal check alone approves a card for use or import.
 
 **Practical foundations:** [SuperMemo](https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge), [Refold](https://refold.la/roadmap/library/learning-words-with-anki), [Fluent Forever](https://blog.fluent-forever.com/gallery/) and [public language-deck examples](research/PRACTICE_REVIEW.md). The original Mandarin rulebook uses the version before the additional spaced-retrieval research chapter.
 
