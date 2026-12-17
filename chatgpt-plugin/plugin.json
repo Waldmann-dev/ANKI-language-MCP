@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "anki-language-learning",
   "version": "2.0.0",
-  "description": "Create and audit language-learning Anki cards using evidence-informed retrieval practice, spaced repetition, realistic scenes, and practical grammar in any language.",
+  "description": "Language Flashcards: create and audit language-learning flashcards (plain text, table, CSV or Anki-ready) using evidence-informed retrieval practice, spaced repetition, realistic scenes, and practical grammar in any language.",
   "author": {
     "name": "Waldmann-dev",
     "url": "https://github.com/Waldmann-dev"
@@ -10,23 +10,24 @@
   "homepage": "https://github.com/Waldmann-dev/ANKI-language-MCP",
   "repository": "https://github.com/Waldmann-dev/ANKI-language-MCP",
   "keywords": [
-    "anki",
-    "language-learning",
+    "language-flashcards",
     "flashcards",
+    "language-learning",
+    "anki",
     "active-recall",
     "spaced-repetition"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Anki Language Learning",
-        "shortDescription": "Create better language-learning Anki cards.",
-        "longDescription": "A reusable skill for any language: short, single-target flashcards, useful grammar, natural example scenes and evidence-informed quality checks. No external server or account connection required.",
+        "displayName": "Language Flashcards",
+        "shortDescription": "Create better language-learning flashcards.",
+        "longDescription": "A reusable skill for any language: short, single-target flashcards as plain text, table, CSV or Anki-ready drafts, with useful grammar, natural example scenes and evidence-informed quality checks. No external server or account connection required.",
         "developerName": "Waldmann-dev",
         "defaultPrompt": [
-          "Create A1 Turkish Anki cards from this dialogue using German explanations.",
-          "Audit my existing English grammar cards and split overloaded cards.",
-          "Create Mandarin vocabulary cards with separate listening and speaking targets."
+          "Create A1 Turkish flashcards from this dialogue using German explanations.",
+          "Audit my existing English grammar flashcards and split overloaded cards.",
+          "Create Mandarin vocabulary flashcards with separate listening and speaking targets."
         ]
       }
     }
