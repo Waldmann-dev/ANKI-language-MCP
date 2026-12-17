@@ -68,7 +68,12 @@ For a local Streamable HTTP client:
 ```sh
 python mcp/language_anki_server.py --http
 ```
-URL: http://127.0.0.1:8000/mcp . Loopback only, not a public authenticated endpoint. Cloud clients requiring remote HTTPS MCP need a separately deployed and secured service. No deployment included. An AI with GitHub access can also read the skill and Markdown directly.
+URL: http://127.0.0.1:8000/mcp (health check: http://127.0.0.1:8000/healthz). By default the HTTP server binds to loopback only.
+
+## Public hosting on Render
+`render.yaml` in the repository root deploys this server as a free Render web service (Frankfurt): connect the repository at dashboard.render.com (New → Web Service, or Blueprint) and Render picks up build/start commands and the `/healthz` health check automatically. The public MCP endpoint is then `https://<service-name>.onrender.com/mcp` — add that URL as a custom MCP server in a compatible client (e.g. ChatGPT, Claude, Cursor).
+
+The server reads `PORT` and `HOST` from the environment (Render sets `PORT`; `render.yaml` sets `HOST=0.0.0.0`), serves stateless Streamable HTTP at `/mcp`, validates Host/Origin headers (the Render hostname is allowed automatically via `RENDER_EXTERNAL_HOSTNAME`; add custom domains through the comma-separated `ALLOWED_HOSTS`/`ALLOWED_ORIGINS` environment variables), limits request bodies to 1 MiB (`MAX_REQUEST_BODY_BYTES`) and rate-limits `/mcp` per client IP (`RATE_LIMIT_PER_MINUTE`, default 120). The endpoint is read-only and unauthenticated: it serves only the public skill/rules text and the card linter, stores nothing, and needs no API keys. Free instances sleep after inactivity, so the first request can take a while.
 
 ## MCP interface
 | Name | Function |
