@@ -2,10 +2,16 @@
 from __future__ import annotations
 
 import json
+import os
+import time
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
+from starlette.requests import Request
+from starlette.responses import JSONResponse, Response
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".agents" / "skills" / "language-anki" / "SKILL.md"
@@ -15,7 +21,74 @@ RESEARCH = ROOT / "research" / "PRACTICE_REVIEW.md"
 MANDARIN = ROOT / "profiles" / "mandarin-original-skill.md"
 MANDARIN_RULES = ROOT / "research" / "MANDARIN_ORIGINAL_RULEBOOK.md"
 
-mcp = FastMCP("language-anki", host="127.0.0.1", port=8000)
+def _csv_env(name: str) -> list[str]:
+    return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
+
+
+# Cloud (Render) sets PORT and RENDER_EXTERNAL_HOSTNAME; locally we stay on
+# loopback unless HOST is explicitly set (render.yaml sets HOST=0.0.0.0).
+HOST = os.environ.get("HOST", "127.0.0.1")
+PORT = int(os.environ.get("PORT", "8000"))
+MAX_BODY_BYTES = int(os.environ.get("MAX_REQUEST_BODY_BYTES", str(1024 * 1024)))
+RATE_LIMIT_PER_MINUTE = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "120"))
+
+_allowed_hosts = ["127.0.0.1:*", "localhost:*", *_csv_env("ALLOWED_HOSTS")]
+_render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if _render_host:
+    _allowed_hosts += [_render_host, f"{_render_host}:*"]
+_allowed_origins = [
+    "http://127.0.0.1:*", "http://localhost:*", *_csv_env("ALLOWED_ORIGINS"),
+]
+if _render_host:
+    _allowed_origins.append(f"https://{_render_host}")
+
+mcp = FastMCP(
+    "language-anki",
+    host=HOST,
+    port=PORT,
+    streamable_http_path="/mcp",
+    stateless_http=True,
+    json_response=True,
+    max_request_body_size=MAX_BODY_BYTES,
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=_allowed_hosts,
+        allowed_origins=_allowed_origins,
+    ),
+)
+
+
+@mcp.custom_route("/healthz", methods=["GET"])
+async def healthz(request: Request) -> JSONResponse:
+    return JSONResponse({"status": "ok", "service": "language-anki"})
+
+
+class RateLimitMiddleware:
+    """Small in-memory per-IP limit for the public /mcp endpoint."""
+
+    def __init__(self, app: Any, limit_per_minute: int) -> None:
+        self.app = app
+        self.limit = max(1, limit_per_minute)
+        self.hits: dict[str, deque[float]] = defaultdict(deque)
+
+    async def __call__(self, scope: dict, receive: Any, send: Any) -> None:
+        if scope.get("type") != "http" or scope.get("path") != "/mcp":
+            await self.app(scope, receive, send)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1")
+                   for k, v in scope.get("headers", [])}
+        forwarded = headers.get("x-forwarded-for", "").split(",")[0].strip()
+        client = forwarded or (scope.get("client") or ("unknown",))[0]
+        now = time.monotonic()
+        bucket = self.hits[client]
+        while bucket and bucket[0] <= now - 60:
+            bucket.popleft()
+        if len(bucket) >= self.limit:
+            await Response("Rate limit exceeded", status_code=429,
+                           headers={"Retry-After": "60"})(scope, receive, send)
+            return
+        bucket.append(now)
+        await self.app(scope, receive, send)
 
 CARD_TYPES = {
     "vocabulary_recognition", "vocabulary_production", "listening",
@@ -264,6 +337,13 @@ def validate_anki_cards(cards: list[dict[str, Any]], support_language: str = "",
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--http", action="store_true", help="Local loopback Streamable HTTP.")
+    parser.add_argument("--http", action="store_true",
+                        help="Streamable HTTP on HOST:PORT (default 127.0.0.1:8000; "
+                             "Render sets PORT/HOST, endpoint /mcp, health /healthz).")
     args = parser.parse_args()
-    mcp.run(transport="streamable-http" if args.http else "stdio")
+    if args.http:
+        import uvicorn
+        app = RateLimitMiddleware(mcp.streamable_http_app(), RATE_LIMIT_PER_MINUTE)
+        uvicorn.run(app, host=HOST, port=PORT)
+    else:
+        mcp.run(transport="stdio")
