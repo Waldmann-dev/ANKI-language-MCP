@@ -3,7 +3,7 @@
 The portable skill-only plugin uses the same canonical rulebook as the MCP server, but requires no MCP endpoint, API key, external account connection or paid hosting. It does not expose the Python lint tool; the skill applies a manual quality review.
 
 ## Build or download
-From the repository root, run `python scripts/build_chatgpt_plugin.py` (Python 3.10+, standard library only). Output: `dist/anki-language-learning.zip`. GitHub Actions also builds the ZIP: https://github.com/Waldmann-dev/ANKI-language-MCP/actions/workflows/chatgpt-plugin.yml . Open the latest successful run, download the artifact and extract the inner plugin ZIP. Sign in to GitHub if required.
+From the repository root, run `python scripts/build_chatgpt_plugin.py` (Python 3.10+, standard library only). Output: `dist/language-flashcards.zip`. GitHub Actions also builds the ZIP: https://github.com/Waldmann-dev/ANKI-language-MCP/actions/workflows/chatgpt-plugin.yml . Open the latest successful run, download the artifact and extract the inner plugin ZIP. Sign in to GitHub if required.
 
 ## Use in ChatGPT
 On ChatGPT web, open Plugins and connect Plugin Creator if offered. Start a chat with @plugin-creator and ask it to create a personal, skill-only plugin named Language Flashcards from this repository's canonical skill and references. Or upload the inner plugin ZIP if your account has the plugin-upload option. Availability and installation depend on your account and product surface; a repository commit is not an installed ChatGPT plugin. Public directory submission is not included.
