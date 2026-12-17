@@ -2,7 +2,7 @@
 name: language-anki
 description: Language Flashcards — create, audit, repair and split language-learning flashcards in any natural language using active recall, spaced repetition, practical grammar, sentence mining, realistic scenes, vocabulary, audio and strict one-target design. Output as plain text, table, CSV/TSV or Anki-ready drafts. Use for card drafts, lesson material and review.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Language Flashcards — universal language flashcard skill
