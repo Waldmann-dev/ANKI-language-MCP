@@ -1,5 +1,7 @@
 # Language Flashcards
 
+> **Handbook: [How Learning Works](HOW_LEARNING_WORKS.md)** — the science of understanding, active recall, spaced repetition, automaticity and transfer, with practical learning and flashcard examples.
+
 A research-informed, language-independent Agent Skill and Model Context Protocol (MCP) server for creating, auditing and repairing language flashcard drafts. Output can be plain flashcards (text, table or CSV) or an Anki-ready draft — Anki is one optional output/import format, not a requirement. Supports **any natural language**, including languages with no special profile. German, English, Turkish, Mandarin, French, Spanish, Japanese and Arabic are worked examples, not a closed list.
 
 > Formerly presented as “ANKI Language MCP”. The repository slug, Render service name/URL and legacy tool/resource names stay unchanged so existing links and clients keep working.
