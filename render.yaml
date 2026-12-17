@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: anki-language-mcp
+    runtime: python
+    region: frankfurt
+    plan: free
+    branch: main
+    buildCommand: pip install -r mcp/requirements.txt
+    startCommand: python mcp/language_anki_server.py --http
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Optional, comma-separated extra Host/Origin values if a custom
+      # domain is added later. The *.onrender.com hostname is picked up
+      # automatically via RENDER_EXTERNAL_HOSTNAME.
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
