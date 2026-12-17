@@ -55,3 +55,35 @@ Alternative actual download-count example: https://ankiwordbank.com/decks public
 8. For future benchmark: download public decks only if permitted; open in isolated Anki profile; sample 20–50 cards across types and levels; inspect rendered front/back and audio; score single target, cue ambiguity, context, accuracy, timing and direction. Report selection and actual rating/download date; never redistribute copyrighted deck content. This hands-on audit was not performed here.
 
 These findings are incorporated into LANGUAGE_LEARNING_RULES.md, EXAMPLE_SCENES.md and the skill. Scientific bibliography and limitations remain separate from this practice review.
+
+## 17 December 2026 — focused grammar and vocabulary deck benchmark
+
+Evidence levels: (A) inspected first-party documentation/templates; (B) indexed AnkiWeb listing/sample excerpts, not a fully rendered deck; (C) secondary popularity/community report. No APKG download or systematic card-by-card test was performed. Counts are not comparable measures of learning efficacy. AnkiWeb direct detail pages returned JavaScript-only or were unavailable. No global download ranking was established.
+
+| Deck and source | Observed format | Adopt / reject |
+|---|---|---|
+| [Kaishi 1.5k](https://github.com/donkuri/kaishi) (A): repository documentation and back template, approx. 1.5k GitHub stars on retrieved snapshot | Word first, highlighted contextual sentence, reading/meaning, separate word and sentence audio, optional picture/notes | Focus target; make context optional if it becomes a memorized cue; put extras after answer. Reading visible only if not being tested. |
+| [Jlab / Tae Kim course](https://polygyat.com/japanese/anki-decks/) (C), [popularity report](https://polygyat.com/japanese/) | Listening-oriented contextual course; secondary catalogue reports 1,587 positive ratings as of Dec 2026 | Learn grammar through understood dialogue, then separate form and interpretation. Ratings not downloads. |
+| [Ultimate Spanish Conjugation](https://ankiweb.net/shared/decks?search=spanish&sort=rating) (B), [creator announcement](https://www.reddit.com/r/Anki/comments/ijexgd/deck_ultimate_spanish_conjugation/) (C) | Cloze-based inflection practice; AnkiWeb listing shows 4,246 notes for KOFI edition | One person/tense/form in context, not entire paradigm. Note count is not popularity. |
+| [Ultimate French Conjugation](https://www.reddit.com/r/Anki/comments/190zej6/deck_ultimate_french_conjugation_kofi_method/) (C) | Related cloze approach | One irregular form or useful pattern; don't require all tenses up front. |
+| [Dictionary of Japanese Grammar](https://ankiweb.net/shared/info/1013111837) and [audio/furigana variant](https://ankiweb.net/shared/info/694862490) (B) | Reference-style notes with multiple example fields | Use as explanations before review; extract one useful prompt and one example. Do not copy lengthy dictionary entries. |
+| [Bunpro full](https://ankiweb.net/shared/info/2069283339) and [N4–N1 variant](https://ankiweb.net/shared/info/1522532811) (B) | Lesson order, grammar meanings, example sets, structure and register notes | Coverage and metadata; not five examples or a full rule as graded answer. |
+| [jpgram](https://github.com/yanzay/jpgram) (A; 0 stars on retrieved snapshot, design example not popularity example) | Recognition, production, cloze, contrast, dictation and listening templates; validator checks answer leakage and whole-sentence clozes | Separate directions and validate prompt/target alignment. Keep rich explanations outside graded answer. |
+| [German Pareto Deck](https://ankiweb.net/shared/info/1800082309) (B) | Common words embedded in common constructions, plus pattern clozes and recognition prompts | Prioritize high-use constructions and already familiar words. |
+| [kizamu German Grammar A1](https://ankiweb.net/shared/info/1330421537) (B) | Fill-in, transform, error correction, word order, form choice, join sentences | Use only a constrained single operation. Reject terminology checks and multi-step transformations. |
+| [Chinese Grammar Wiki A1–B2](https://ankiweb.net/shared/info/363541372) (B) | Grammar-point coverage with example fields | Select grammar by function, form and level; use Pinyin and translation where appropriate. |
+| [AJ's Intermediate Turkish Grammar](https://ankiweb.net/shared/info/3429722075) (B) | Progressive DLI-course-based grammar | Sequence by prerequisites; practice suffixes in real words and sentences. |
+| [French Preposition Basics](https://ankiweb.net/shared/info/1153773640) (B) | Verb/preposition combinations | Practice one collocation in a short context. |
+| [English Grammar](https://ankiweb.net/shared/info/298465862) (B) | Public English grammar collection; detailed templates unavailable | Do not infer its precise card layout; use independently authored English examples. |
+
+Additional popularity context: community discussions recommend DOJG, Bunpro and Tae Kim (https://www.reddit.com/r/LearnJapanese/comments/1wevyzz/order_of_learning_grammar/). A commercial Spanish deck comparison reports 90% positive of 166 AnkiWeb ratings for KOFI (https://languages-on-fire.com/best-spanish-anki-decks/); secondary, not independently verified. These are selection signals, not controlled evaluations.
+
+### Decision rules for grammar exemplars
+- Use recognition (what does the construction mean in context?) and production (complete or generate one form to express an intention) as distinct core goals.
+- For morphology show the lemma or known stem and specify the intended person/time/meaning if needed; ask for only the inflected form or suffix.
+- For word order keep all other material fixed and move only the target constituent.
+- For correction highlight the single faulty part; no open-ended hunt for many errors.
+- For contrasts use exactly two forms; provide an unambiguous context; do not make A/B recognition the only practice of productive grammar.
+- For sentence mining distinguish word recognition from sentence comprehension. Do not blank an entire sentence or reveal a tested form elsewhere on the front.
+- Choose one high-value example, keep explanation on the back/optional notes, and test transfer using a different familiar context when needed; avoid automatic mass generation.
+- Never reproduce third-party deck media, card collections, textbook entries, or exact templates merely because publicly downloadable. All worked cards below/in EXAMPLE_SCENES.md are independently authored patterns, not copied samples.
