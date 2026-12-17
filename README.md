@@ -97,3 +97,11 @@ No profile required for any language. Optional legacy Mandarin preserves course-
 python -m unittest discover -s mcp -p "test_*.py" -v
 ```
 GitHub Actions runs the unit tests on push/PR when enabled. Use MCP Inspector or your MCP host for an end-to-end protocol check. See SDK docs https://py.sdk.modelcontextprotocol.io/v1/ and Agent Skills format https://agentskills.io/specification. Pull updates to refresh the rulebook. No network calls, credentials or Anki access required by the server.
+
+## ChatGPT plugin — publisher and policies
+
+**Anki Language Learning** is maintained by **waldm_dev** as a free, independent educational skills-only plugin. The standalone MCP server is a separate optional integration and is not connected to the public plugin package.
+
+- [Privacy notice](PRIVACY.md)
+- [Terms of use](TERMS.md)
+- [Support and contact](SUPPORT.md)
