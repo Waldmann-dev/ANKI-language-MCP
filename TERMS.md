@@ -1,11 +1,11 @@
-# Terms of use — Anki Language Learning
+# Terms of use — Language Flashcards
 
 **Effective: 17 December 2026**  
 **Publisher:** waldm_dev, individual project maintainer.
 
 ## Service
 
-Anki Language Learning is a free educational skill for creating, reviewing and repairing language-learning flashcard drafts. It does not charge for plugin features, sell products, process payments, connect directly to an Anki collection, automatically import cards or generate audio files. Access to ChatGPT or other host services may be subject to their own terms, subscription costs and availability.
+Language Flashcards is a free educational skill for creating, reviewing and repairing language-learning flashcard drafts. It does not charge for plugin features, sell products, process payments, connect directly to an Anki collection, automatically import cards or generate audio files. Access to ChatGPT or other host services may be subject to their own terms, subscription costs and availability.
 
 ## Appropriate use
 
@@ -19,7 +19,7 @@ The skill is provided without a promise of uninterrupted availability or specifi
 
 ## Third-party services and rights
 
-Anki Language Learning is an independent project and is not affiliated with or endorsed by Anki, OpenAI or GitHub. Their names identify compatible or relevant services. Their terms and policies apply separately. Third-party materials remain subject to their respective rights and licenses; these terms do not grant rights to materials the publisher does not own.
+Language Flashcards is an independent project and is not affiliated with or endorsed by Anki, OpenAI or GitHub. Their names identify compatible or relevant services. Their terms and policies apply separately. Third-party materials remain subject to their respective rights and licenses; these terms do not grant rights to materials the publisher does not own.
 
 ## Changes, privacy and support
 
