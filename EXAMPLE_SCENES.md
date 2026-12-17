@@ -87,3 +87,38 @@ Bad: "What are all the rules?" Good: one pattern in a familiar situation.
 Bad: bare “bank” → two meanings. Good: bank (financial institution) → one target; river bank separately.
 Bad: target word visible in a production question. Good: unambiguous meaning/context with target hidden.
 Bad: lengthy sentence audio plus translation, spelling and grammar all graded. Good: separate listening meaning, spelling and form cards only when needed.
+
+## Deck-inspired grammar and vocabulary patterns (original examples)
+
+Each row is a separate card. German is the support language unless the prompt is English; cards are illustrative, with prerequisites still to verify. No actual audio assets are claimed. These patterns work for any language.
+
+| Language / pattern | Front | Short graded back | Optional feedback example |
+|---|---|---|---|
+| German · recognition | Was drückt „Ich würde gern …“ aus? | einen höflichen Wunsch | Ich würde gern bleiben. |
+| German · word order (English support) | Put “kommt” in the gap: Ich weiß, dass er heute ___. | kommt | Ich weiß, dass er heute kommt. |
+| German · position (English support) | Where does “kommt” go after “dass” in a simple clause? | At the end. | Ich weiß, dass er heute kommt. |
+| German · correction (English support) | Correct only “ein”: Ich sehe ein Hund. | einen | Ich sehe einen Hund. |
+| English · inflection | Yesterday she ___ (go) home. | went | Yesterday she went home. |
+| English · usage | “I've lost my keys.” Sind die Schlüssel in diesem Kontext gerade verfügbar? (Replace yes/no with: Was ist das aktuelle Problem?) | Die Schlüssel fehlen. | I can't open the door. |
+| English · collocation | She depends ___ her friends. | on | She depends on her friends. |
+| English · position | Wo steht “usually” in “I usually work here”? | vor “work” | I usually work here. |
+| Turkish · suffix | Ev___ geliyorum. (Ich komme von zu Hause.) | -den | Evden geliyorum. |
+| Turkish · meaning | Was drückt -den in “evden” aus? | von / aus | Evden geliyorum. |
+| Turkish · transfer | Okul___ geliyorum. (Ich komme von der Schule.) | -dan | Okuldan geliyorum. |
+| Mandarin · meaning | Was drückt 比 (bǐ) in 他比我高 (tā bǐ wǒ gāo) aus? | einen Vergleich | 他比我高。 – Er ist größer als ich. |
+| Mandarin · form | Er ist größer als ich: 他___我高 (tā ___ wǒ gāo). | 比 (bǐ) | 他比我高。 |
+| Spanish · inflection | Ayer yo ___ (ir) al mercado. | fui | Ayer fui al mercado. |
+| Spanish · collocation | Pienso ___ ti. (Ich denke an dich.) | en | Pienso en ti. |
+| French · collocation | Je pense ___ toi. (Ich denke an dich.) | à | Je pense à toi. |
+| French · form | Hier, elle ___ (être, imparfait) malade. | était | Hier, elle était malade. |
+| Japanese · particle production | 学校___行きます。 (zur Schule gehen; use the destination particle に in the course only if already disambiguated by prior lesson, not visible on the front) | に | 学校に行きます。 Alternative へ also valid; accept it or narrow target via a non-revealing cue. |
+| Japanese · particle usage | What does に mark here: 学校に行きます。 | destination | 学校に行きます。 |
+| Vocabulary · polysemy | English: bank (financial institution) | Bank | I went to the bank. |
+
+**Repair before use:** The English usage row explicitly illustrates replacing a yes/no question with the final open prompt “I've lost my keys. Was ist das aktuelle Problem?”. Do not show the rejected wording on the card. The Japanese production row illustrates ambiguity: final front “学校___行きます。 (zur Schule gehen)”; accept both に and へ unless a taught pattern gives a non-revealing way to require one. For French inflection, tense names can be cues when already understood, never the graded answer; preferably give a clear scene and contrast if needed. No card may be approved until variants and known vocabulary have been checked.
+
+### Compact rendering (independent templates)
+Recognition: prominent tested word / sentence; one helpful context line if needed. Back: short meaning first; reading, one translated example and labeled audio afterward.
+Production: short intent + one gap or form cue; back: exact form first, then completed example.
+Listening: audio and neutral instruction only; back: intended meaning or transcription (choose one).
+Contrast: one brief context, two alternatives only if recognition is the goal; back: the correct distinguishing feature. For productive recall hide alternatives.
