@@ -35,23 +35,23 @@ def build():
     # This package has no MCP connection. Use bundled references and a manual
     # checklist, without pretending to have access to the server's lint tool.
     skill = skill.replace(
-        "Through MCP call get_anki_rules and get_example_scenes.",
+        "Through MCP call get_flashcard_rules and get_example_scenes.",
         "Read the bundled references directly; no MCP server is connected."
     )
     skill = skill.replace(
-        "Run validate_anki_cards for lint.",
+        "Run validate_flashcards for lint.",
         "Apply the formal and semantic quality checklist manually."
     )
     skill += """
 ## ChatGPT plugin execution
 This is the skill-only distribution, not the MCP server. All required references
-are packaged locally. Do not call get_anki_rules, get_example_scenes or
-validate_anki_cards unless a separate MCP connection is explicitly available.
+are packaged locally. Do not call get_flashcard_rules, get_example_scenes or
+validate_flashcards unless a separate MCP connection is explicitly available.
 Use a manual review instead; never claim an automated lint pass. Do not require
 GitHub access, a particular language profile, or an external API.
 Use the user's requested target/support language and output format. For a
-default Anki draft, return Front, Back, Example and optional source/notes;
-offer a UTF-8 TSV for manual import when requested and inspect the target
+default flashcard draft, return Front, Back, Example and optional source/notes
+as text or table; offer CSV or a UTF-8 TSV (e.g. for Anki) for manual import when requested and inspect the target
 format if supplied. Never imply that a file was imported or audio generated
 unless those actions actually occurred. Preserve the existing review data.
 For the optional legacy Mandarin deck, read both Mandarin references.
