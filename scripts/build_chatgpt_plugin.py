@@ -69,7 +69,7 @@ For the optional legacy Mandarin deck, read both Mandarin references.
             body = body.replace("research/PRACTICE_REVIEW.md", "PRACTICE_REVIEW.md")
         entries[SKILL+"references/"+dest] = body
     OUT.mkdir(exist_ok=True)
-    path = OUT / "anki-language-learning.zip"
+    path = OUT / "language-flashcards.zip"
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for name, body in entries.items():
             z.writestr(name, body.encode("utf-8"))
