@@ -95,11 +95,11 @@ Each row is a separate card. German is the support language unless the prompt is
 | Language / pattern | Front | Short graded back | Optional feedback example |
 |---|---|---|---|
 | German · recognition | Was drückt „Ich würde gern …“ aus? | einen höflichen Wunsch | Ich würde gern bleiben. |
-| German · word order (English support) | Put “kommt” in the gap: Ich weiß, dass er heute ___. | kommt | Ich weiß, dass er heute kommt. |
+| German · word order (English support) | Complete using “heute” and “kommt”: Ich weiß, dass er ___. | heute kommt | Ich weiß, dass er heute kommt. |
 | German · position (English support) | Where does “kommt” go after “dass” in a simple clause? | At the end. | Ich weiß, dass er heute kommt. |
 | German · correction (English support) | Correct only “ein”: Ich sehe ein Hund. | einen | Ich sehe einen Hund. |
 | English · inflection | Yesterday she ___ (go) home. | went | Yesterday she went home. |
-| English · usage | “I've lost my keys.” Sind die Schlüssel in diesem Kontext gerade verfügbar? (Replace yes/no with: Was ist das aktuelle Problem?) | Die Schlüssel fehlen. | I can't open the door. |
+| English · usage | “I’ve lost my keys.” Was ist das aktuelle Problem? | Die Schlüssel fehlen. | I can’t open the door. |
 | English · collocation | She depends ___ her friends. | on | She depends on her friends. |
 | English · position | Wo steht “usually” in “I usually work here”? | vor “work” | I usually work here. |
 | Turkish · suffix | Ev___ geliyorum. (Ich komme von zu Hause.) | -den | Evden geliyorum. |
@@ -111,11 +111,11 @@ Each row is a separate card. German is the support language unless the prompt is
 | Spanish · collocation | Pienso ___ ti. (Ich denke an dich.) | en | Pienso en ti. |
 | French · collocation | Je pense ___ toi. (Ich denke an dich.) | à | Je pense à toi. |
 | French · form | Hier, elle ___ (être, imparfait) malade. | était | Hier, elle était malade. |
-| Japanese · particle production | 学校___行きます。 (zur Schule gehen; use the destination particle に in the course only if already disambiguated by prior lesson, not visible on the front) | に | 学校に行きます。 Alternative へ also valid; accept it or narrow target via a non-revealing cue. |
+| Japanese · particle production | 学校___行きます。 (zur Schule gehen) | に / へ | 学校に行きます。 Both answers accepted. |
 | Japanese · particle usage | What does に mark here: 学校に行きます。 | destination | 学校に行きます。 |
 | Vocabulary · polysemy | English: bank (financial institution) | Bank | I went to the bank. |
 
-**Repair before use:** The English usage row explicitly illustrates replacing a yes/no question with the final open prompt “I've lost my keys. Was ist das aktuelle Problem?”. Do not show the rejected wording on the card. The Japanese production row illustrates ambiguity: final front “学校___行きます。 (zur Schule gehen)”; accept both に and へ unless a taught pattern gives a non-revealing way to require one. For French inflection, tense names can be cues when already understood, never the graded answer; preferably give a clear scene and contrast if needed. No card may be approved until variants and known vocabulary have been checked.
+**Review before use:** In the Japanese production row, accept both に and へ unless a taught pattern gives a non-revealing way to require one. For French inflection, tense names can be cues when already understood, never the graded answer; preferably give a clear scene and contrast if needed. No card may be approved until variants and known vocabulary have been checked.
 
 ### Compact rendering (independent templates)
 Recognition: prominent tested word / sentence; one helpful context line if needed. Back: short meaning first; reading, one translated example and labeled audio afterward.
